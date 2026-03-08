@@ -1,0 +1,54 @@
+﻿@model BaiTap5.Models.Book
+
+<h2 class="text-center mb-4">THÔNG TIN CHI TIẾT SÁCH</h2>
+
+<div class="container">
+    <div class="row border p-4">
+
+        ```
+        <!-- Hình sách -->
+        <div class="col-md-4 text-center">
+            <img src="/images/@Model.Image"
+                 style="width:250px;height:350px"
+                 class="img-thumbnail" />
+        </div>
+
+        <!-- Thông tin -->
+        <div class="col-md-8">
+
+            <h3 style="color:red">
+                Tên sách: @Model.Title
+            </h3>
+
+            <p>
+                <b>Tác giả:</b> @Model.Author
+            </p>
+
+            <p>
+                <b>Thể loại:</b> @Model.Category?.Name
+            </p>
+
+            <p>
+                @Model.Description
+            </p>
+
+            <h3 style="color:red">
+                Giá bán: @Model.Price.ToString("N0") VNĐ
+            </h3>
+
+            <br />
+
+            <button class="btn btn-primary">
+                Đặt mua
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Quay lại
+            </a>
+
+        </div>
+
+    </div>
+    ```
+
+</div>

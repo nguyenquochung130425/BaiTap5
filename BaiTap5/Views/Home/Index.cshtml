@@ -1,0 +1,59 @@
+﻿@model List<BaiTap5.Models.Book>
+
+<div class="container">
+    <div class="row">
+
+        <!-- MENU CHỦ ĐỀ -->
+        <div class="col-3">
+            <h3>Chủ đề</h3>
+            <ul class="list-group">
+
+                @foreach (var c in ViewBag.Categories)
+                {
+                    <li class="list-group-item">
+                        @c.Name (@c.Count)
+                    </li>
+                }
+
+            </ul>
+        </div>
+
+        <!-- DANH SÁCH SÁCH -->
+        <div class="col-9">
+
+            <h3>Thêm mới</h3>
+
+            <div class="row">
+
+                @foreach (var book in Model)
+                {
+                    <div class="col-4">
+                        <div class="card mb-3" style="width:200px">
+
+                            <img src="~/images/@book.Image" width="180" height="220" />
+
+                            <div class="card-body">
+
+                                <h6>@book.Title</h6>
+
+                                <p>Tác giả: @book.Author</p>
+
+                                <p>Giá: @book.Price VNĐ</p>
+
+                                <a href="/Home/Details/@book.Id"
+                                   class="btn btn-success">
+                                    Xem
+                                </a>
+
+                            </div>
+
+                        </div>
+                    </div>
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
